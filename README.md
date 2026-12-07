@@ -25,7 +25,7 @@ BiliTool 通过 Bilibili 的接口定时执行各类任务。你可以使用 Web
 > - 安全加固：登录失败限流与登录表单 antiforgery 校验、Swagger 生产默认关闭、HTTPS 重定向可配置、可配置受信反代 IP、登录 Cookie 显式安全标志
 > - 容器内以 `PUID`/`PGID` 非 root 运行，登录签名密钥持久化到 `/app/keys`（重建容器不掉登录态）
 > - 恢复 Web/Docker 定时任务的随机延时（`Security:RandomSleepMaxSec`，默认 300 秒，仅定时触发生效）
-> - 修复大会员积分「领取日常任务」返回 `6007000 请将客户端更新至最新版本`：`receive/v2`、`complete/v2` 已改成 App 端接口，请求体补上 `build` 等客户端参数后才被受理（上游 [#1195](https://github.com/RayWangQvQ/BiliBiliToolPro/issues/1195)）
+> - 修复大会员积分「领取日常任务」返回 `6007000 请将客户端更新至最新版本`：`receive/v2`、`complete/v2` 已改成 App 端接口，请求体补上 `build` 等客户端参数后才被受理（上游 [#1195](https://github.com/RayWangQvQ/BiliBiliToolPro/issues/1195)）；自 **4.3.6** 起客户端 `build` 号可用 `VipBigPointConfig__AppBuild` 调整（Web 面板「会员大积分配置」也可改），并容忍 combine 接口缺失签到节点，不再因此丢弃整份任务列表
 > - 界面精简：关于页去掉上游的赞助卡片，项目信息改为居中单卡，赞助二维码图片不再随镜像与 Release 包分发
 > - 直播粉丝勋章容错：B 站任务文案改版时降级执行而不是整条失败、心跳被拒后重新进房换参数、单个粉丝牌失败不再拖垮整条任务
 > - 数据库自维护：执行历史保留 21 天、运行日志保留 7 天，超期自动清理（此前运行日志只增不减）
