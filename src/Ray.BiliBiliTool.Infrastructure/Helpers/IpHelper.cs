@@ -8,6 +8,8 @@ namespace Ray.BiliBiliTool.Infrastructure.Helpers;
 /// </summary>
 public static class IpHelper
 {
+    private const string IpifyUrl = "https://api.ipify.org/";
+
     private static readonly HttpClient SharedHttpClient = new()
     {
         Timeout = TimeSpan.FromSeconds(5),
@@ -20,7 +22,7 @@ public static class IpHelper
     {
         try
         {
-            var ip = await SharedHttpClient.GetStringAsync("https://api.ipify.org/", cancellationToken);
+            var ip = await SharedHttpClient.GetStringAsync(IpifyUrl, cancellationToken);
             return string.IsNullOrWhiteSpace(ip) ? null : ip.Trim();
         }
         catch (HttpRequestException)
