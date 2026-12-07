@@ -8,10 +8,15 @@ public class TaskInfo
 
     public List<ModuleItem> Modules { get; set; } = [];
 
+    /// <summary>
+    /// Optional: the combine API omits this node for some accounts and days, and a
+    /// <c>required</c> member would make System.Text.Json discard the whole response with
+    /// "missing required properties", hiding the rest of the task list.
+    /// </summary>
     [Obsolete(
         "The sign result comes from combine API is not correct, use IVipBigPointApi.GetThreeDaySignAsync instead."
     )]
-    public required SingTaskItem Sing_task_item { get; set; }
+    public SingTaskItem? Sing_task_item { get; set; }
 }
 
 public class SingTaskItem
