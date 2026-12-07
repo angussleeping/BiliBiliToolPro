@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Mvc.ViewFeatures.Filters;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Quartz;
@@ -36,13 +35,9 @@ public class WebStartupTests
 
         scope.ServiceProvider.GetRequiredService<IAuthService>().Should().NotBeNull();
 
-        // AuthController is annotated with [ValidateAntiForgeryToken]; that filter lives in
-        // MVC ViewFeatures and is only registered by AddControllersWithViews. Resolving it
-        // here keeps a plain AddControllers() from silently turning every login into a 500.
-        scope
-            .ServiceProvider.GetRequiredService<ValidateAntiforgeryTokenAuthorizationFilter>()
-            .Should()
-            .NotBeNull();
+        // The antiforgery filter is internal to MVC ViewFeatures, so it cannot be resolved by
+        // type here; LoginEndpointTests covers the same regression by asserting that a POST
+        // without a token answers 400 instead of 500.
 
         scope.ServiceProvider.GetRequiredService<ILoginPageStateFactory>().Should().NotBeNull();
         scope.ServiceProvider.GetRequiredService<IAdminPageWorkflow>().Should().NotBeNull();

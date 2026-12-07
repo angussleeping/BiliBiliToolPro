@@ -136,7 +136,7 @@ try
         {
             // 只信任列出的反代 IP：否则任意客户端都能伪造 X-Forwarded-For，
             // 绕过基于来源 IP 的登录限流
-            forwardedHeadersOptions.KnownNetworks.Clear();
+            forwardedHeadersOptions.KnownIPNetworks.Clear();
             forwardedHeadersOptions.KnownProxies.Clear();
             foreach (var proxy in knownProxies)
             {
@@ -157,7 +157,7 @@ try
         {
             // 未配置受信代理时保持「信任所有来源」的旧行为（容器内反代 IP 不固定），
             // 但要在日志里明确提示伪造风险
-            forwardedHeadersOptions.KnownNetworks.Clear();
+            forwardedHeadersOptions.KnownIPNetworks.Clear();
             forwardedHeadersOptions.KnownProxies.Clear();
             app.Logger.LogWarning(
                 "Security:UseForwardedHeaders is on without Security:KnownProxies; X-Forwarded-For from any client is trusted and login throttling can be bypassed by IP spoofing"
