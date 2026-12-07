@@ -23,7 +23,11 @@ public class LiveFansMedalTaskRunner(
     private int _likesSent;
 
     /// <summary>已告警过的降级点，避免每轮循环重复刷同一条日志</summary>
-    private readonly HashSet<string> _warned = [];
+    /// <remarks>
+    /// watchLive runs medals in parallel, so this must be a concurrent set; a plain HashSet
+    /// can corrupt its buckets or throw when several rooms downgrade at once.
+    /// </remarks>
+    private readonly ConcurrentDictionary<string, byte> _warned = new();
 
     /// <summary>心跳被 B 站拒绝后最多重新进房几次（换一组 secret_key 再试）</summary>
     private const int MaxHeartBeatRepairs = 3;
@@ -44,7 +48,7 @@ public class LiveFansMedalTaskRunner(
     private Action<string> FallbackPropagation(string medal, string action) =>
         message =>
         {
-            if (_warned.Add($"{medal}|{action}|{message}"))
+            if (_warned.TryAdd($"{medal}|{action}|{message}", 0))
                 logger.LogWarning(
                     "粉丝牌 {medal} 的 {action} 任务定义解析降级：{message}",
                     medal,
